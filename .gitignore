@@ -1,0 +1,22 @@
+# Python virtual environment
+venv/
+.venv/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Pytest cache
+.pytest_cache/
+
+# Credentials
+.env
+*.pem
+id_rsa
+id_ed25519
+
+# Test reports
+reports/*.html
+
+# Temporary files
+*.log
