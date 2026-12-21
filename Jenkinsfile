@@ -1,6 +1,10 @@
 pipeline {
     agent any
 
+    environment {
+        BOARD_IP = 'YOUR_RUBIKPI_IP'
+    }
+
     stages {
 
         stage('Checkout') {
@@ -12,9 +16,8 @@ pipeline {
         stage('Setup Python') {
             steps {
                 sh '''
-                    python3 --version
                     python3 -m venv .venv
-                    .venv/bin/python -m pip install --upgrade pip
+                    .venv/bin/pip install --upgrade pip
                 '''
             }
         }
@@ -29,13 +32,20 @@ pipeline {
 
         stage('Run LSV Tests') {
             steps {
-                sh '''
-                    mkdir -p reports
-                    .venv/bin/python -m pytest tests/ -v \
-                    --junitxml=reports/junit.xml \
-                    --html=reports/report.html \
-                    --self-contained-html
-                '''
+                withCredentials([
+                    usernamePassword(
+                        credentialsId: 'rubikpi-credentials',
+                        usernameVariable: 'BOARD_USER',
+                        passwordVariable: 'BOARD_PASSWORD'
+                    )
+                ]) {
+                    sh '''
+                        .venv/bin/python -m pytest tests/ -v \
+                        --junitxml=reports/junit.xml \
+                        --html=reports/report.html \
+                        --self-contained-html
+                    '''
+                }
             }
         }
     }
