@@ -13,7 +13,7 @@ class SSHClient:
 
         self.client = paramiko.SSHClient()
 
-        # Load trusted SSH host keys
+        # Load trusted host keys
         self.client.load_system_host_keys()
 
         try:
@@ -32,12 +32,15 @@ class SSHClient:
 
             print("SSH Connection Successful")
 
-        except Exception:
+        except Exception as e:
+
+            print("SSH Connection Failed:", str(e))
 
             self.client.close()
             self.client = None
 
             raise
+
 
     def execute_command(self, command):
 
