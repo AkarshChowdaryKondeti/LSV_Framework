@@ -15,16 +15,24 @@ class SSHClient:
 
         self.client.load_system_host_keys()
 
-        self.client.connect(
-            hostname=self.hostname,
-            username=self.username,
-            password=self.password,
-            timeout=10,
-            look_for_keys=False,
-            allow_agent=False
-        )
+        try:
+            self.client.connect(
+                hostname=self.hostname,
+                username=self.username,
+                password=self.password,
+                timeout=10,
+                banner_timeout=15,
+                auth_timeout=15,
+                look_for_keys=False,
+                allow_agent=False
+            )
 
-        print("SSH Connection Successful")
+            print("SSH Connection Successful")
+
+        except Exception:
+            self.client.close()
+            self.client = None
+            raise
 
     def execute_command(self, command):
 
