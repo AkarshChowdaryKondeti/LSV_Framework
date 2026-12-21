@@ -11,7 +11,7 @@ def ssh_connection():
     password = os.environ.get("BOARD_PASSWORD")
 
     if not all([hostname, username, password]):
-        pytest.fail("Rubik Pi connection details are not configured")
+        pytest.fail("Rubik Pi credentials are not configured")
 
     ssh = SSHClient(
         hostname=hostname,

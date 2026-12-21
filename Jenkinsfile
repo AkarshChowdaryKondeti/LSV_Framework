@@ -40,6 +40,8 @@ pipeline {
                     )
                 ]) {
                     sh '''
+                        mkdir -p reports
+
                         .venv/bin/python -m pytest tests/ -v \
                         --junitxml=reports/junit.xml \
                         --html=reports/report.html \
