@@ -1,6 +1,6 @@
 def test_ssh_connection(ssh_connection):
 
-    output, error = ssh_connection.execute_command(
+    output, error, status = ssh_connection.execute_command(
         "hostname"
     )
 
@@ -11,7 +11,7 @@ def test_ssh_connection(ssh_connection):
 
 def test_remote_python_version(ssh_connection):
 
-    output, error = ssh_connection.execute_command(
+    output, error, status = ssh_connection.execute_command(
         "python3 --version"
     )
 
@@ -22,7 +22,7 @@ def test_remote_python_version(ssh_connection):
 
 def test_remote_kernel_version(ssh_connection):
 
-    output, error = ssh_connection.execute_command(
+    output, error, status = ssh_connection.execute_command(
         "uname -r"
     )
 

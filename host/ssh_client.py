@@ -1,6 +1,5 @@
 import paramiko
 
-
 class SSHClient:
 
     def __init__(self, hostname, username, password):
@@ -29,15 +28,21 @@ class SSHClient:
 
     def execute_command(self, command):
 
+        if self.client is None:
+            raise RuntimeError("SSH connection is not established")
+
         stdin, stdout, stderr = self.client.exec_command(command)
 
         output = stdout.read().decode()
         error = stderr.read().decode()
 
-        return output, error
+        exit_status = stdout.channel.recv_exit_status()
+
+        return output, error, exit_status
 
     def close(self):
 
         if self.client:
             self.client.close()
+            self.client = None
             print("SSH Connection Closed")
