@@ -2,7 +2,7 @@ pipeline {
     agent any
 
     environment {
-        BOARD_IP = 'YOUR_RUBIKPI_IP'
+        BOARD_IP = '10.42.0.142'
     }
 
     stages {
