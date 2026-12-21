@@ -6,6 +6,8 @@ def test_ssh_connection(ssh_connection):
 
     print("Target Hostname:", output)
 
+    assert status == 0
+    assert error.strip() == ""
     assert output.strip() != ""
 
 
@@ -17,6 +19,7 @@ def test_remote_python_version(ssh_connection):
 
     print("Target Python:", output)
 
+    assert status == 0
     assert "Python 3.12" in output
 
 
@@ -28,4 +31,6 @@ def test_remote_kernel_version(ssh_connection):
 
     print("Target Kernel:", output)
 
+    assert status == 0
+    assert error.strip() == ""
     assert output.strip() != ""
